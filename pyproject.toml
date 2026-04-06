@@ -4,4 +4,17 @@ version = "0.1.0"
 description = "Multi-domain spam detection system using classical ML and transformer-based embeddings across SMS, email, and social media"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "beautifulsoup4>=4.14.3",
+    "gradio>=6.11.0",
+    "matplotlib>=3.10.8",
+    "numpy>=2.4.4",
+    "pandas>=3.0.2",
+    "requests>=2.33.1",
+    "scikit-learn>=1.8.0",
+    "seaborn>=0.13.2",
+    "shap>=0.51.0",
+    "torch>=2.11.0",
+    "tqdm>=4.67.3",
+    "transformers>=5.5.0",
+]
