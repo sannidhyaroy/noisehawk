@@ -99,7 +99,7 @@ def download_email():
             continue
         archive = _download(url, out_dir / filename, filename)
         with tarfile.open(archive, "r:bz2") as tf:
-            tf.extractall(out_dir)
+            tf.extractall(out_dir, filter="data")
         print(f"[ok] {extracted_name} extracted.")
 
     print(f"[ok] Email dataset ready at {out_dir}")
