@@ -48,7 +48,7 @@ def evaluate_per_domain():
     print("\n=== Per-Domain Evaluation ===\n")
     summary_rows = []
 
-    fig_roc, ax_roc = plt.subplots(1, 2, figsize=(14, 5))
+    fig_roc, ax_roc = plt.subplots(1, 3, figsize=(18, 5))
     fig_roc.suptitle("ROC Curves — Classical vs Neural", fontsize=13)
 
     for domain in DOMAINS:
@@ -102,22 +102,20 @@ def evaluate_per_domain():
             plt.close(fig_cm)
 
         # ROC curves (both pipelines on same axes)
-        ax_idx = 0 if domain == "sms" else (1 if domain == "email" else None)
-        if ax_idx is not None:
-            ax = ax_roc[ax_idx]
-            for pipeline, color in [("classical", "steelblue"), ("neural", "tomato")]:
-                extractor = load_obj(MODELS_DIR / f"{pipeline}_extractor_{domain}.pkl")
-                model = load_obj(MODELS_DIR / f"{pipeline}_{domain}.pkl")
-                X_test = extractor.transform(test_df)
-                probas = model.predict_proba(X_test)[:, 1]
-                fpr, tpr, _ = roc_curve(y_test, probas)
-                auc = roc_auc_score(y_test, probas)
-                ax.plot(fpr, tpr, color=color, label=f"{pipeline} (AUC={auc:.3f})")
-            ax.plot([0, 1], [0, 1], "k--", linewidth=0.8)
-            ax.set_title(domain.upper())
-            ax.set_xlabel("FPR")
-            ax.set_ylabel("TPR")
-            ax.legend()
+        ax = ax_roc[DOMAINS.index(domain)]
+        for pipeline, color in [("classical", "steelblue"), ("neural", "tomato")]:
+            extractor = load_obj(MODELS_DIR / f"{pipeline}_extractor_{domain}.pkl")
+            model = load_obj(MODELS_DIR / f"{pipeline}_{domain}.pkl")
+            X_test = extractor.transform(test_df)
+            probas = model.predict_proba(X_test)[:, 1]
+            fpr, tpr, _ = roc_curve(y_test, probas)
+            auc = roc_auc_score(y_test, probas)
+            ax.plot(fpr, tpr, color=color, label=f"{pipeline} (AUC={auc:.3f})")
+        ax.plot([0, 1], [0, 1], "k--", linewidth=0.8)
+        ax.set_title(domain.upper())
+        ax.set_xlabel("FPR")
+        ax.set_ylabel("TPR")
+        ax.legend()
 
     fig_roc.tight_layout()
     fig_roc.savefig(PLOTS_DIR / "roc_curves.png", dpi=150)
