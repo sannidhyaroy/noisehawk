@@ -13,9 +13,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
+from dotenv import load_dotenv
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from tqdm import tqdm
 from transformers import AutoModel, AutoTokenizer
+
+load_dotenv()
 
 METADATA_COLS = [
     "url_count",
